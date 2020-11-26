@@ -1,7 +1,7 @@
 Name:           cheese
 Epoch:          2
 Version:        3.28.0
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        Application for taking pictures and movies from a webcam
 
 License:        GPLv2+
@@ -120,6 +120,9 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/org.gnome.Cheese.desk
 
 
 %changelog
+* Wed Nov 25 2020 David King <dking@redhat.com> - 2:3.28.0-3
+- Fix keyboard accelerator patch (#1625735)
+
 * Tue Oct 20 2020 David King <dking@redhat.com> - 2:3.28.0-2
 - Fix keyboard accelerators (#1625735)
 
