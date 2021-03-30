@@ -1,12 +1,14 @@
 Name:           cheese
 Epoch:          2
 Version:        3.28.0
-Release:        1%{?dist}
+Release:        3%{?dist}
 Summary:        Application for taking pictures and movies from a webcam
 
 License:        GPLv2+
 URL:            https://wiki.gnome.org/Apps/Cheese
 Source0:        https://download.gnome.org/sources/%{name}/3.28/%{name}-%{version}.tar.xz
+# https://bugzilla.redhat.com/show_bug.cgi?id=1625735
+Patch0:         cheese-3.28.0-fix-accelerators.patch
 
 BuildRequires:  chrpath
 BuildRequires:  desktop-file-utils
@@ -63,7 +65,7 @@ for writing applications that require a webcam display widget.
 
 
 %prep
-%setup -q
+%autosetup -p1
 
 
 %build
@@ -118,6 +120,12 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/org.gnome.Cheese.desk
 
 
 %changelog
+* Wed Nov 25 2020 David King <dking@redhat.com> - 2:3.28.0-3
+- Fix keyboard accelerator patch (#1625735)
+
+* Tue Oct 20 2020 David King <dking@redhat.com> - 2:3.28.0-2
+- Fix keyboard accelerators (#1625735)
+
 * Mon Mar 12 2018 Kalev Lember <klember@redhat.com> - 2:3.28.0-1
 - Update to 3.28.0
 
