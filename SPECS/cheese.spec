@@ -1,7 +1,7 @@
 Name:           cheese
 Epoch:          2
 Version:        3.28.0
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        Application for taking pictures and movies from a webcam
 
 License:        GPLv2+
@@ -9,6 +9,8 @@ URL:            https://wiki.gnome.org/Apps/Cheese
 Source0:        https://download.gnome.org/sources/%{name}/3.28/%{name}-%{version}.tar.xz
 # https://bugzilla.redhat.com/show_bug.cgi?id=1625735
 Patch0:         cheese-3.28.0-fix-accelerators.patch
+# https://bugzilla.redhat.com/show_bug.cgi?id=1923065
+Patch1:         cheese-3.28.0-ignore-non-YUY2-formats.patch
 
 BuildRequires:  chrpath
 BuildRequires:  desktop-file-utils
@@ -120,6 +122,9 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/org.gnome.Cheese.desk
 
 
 %changelog
+* Thu Mar 24 2022 David King <dking@redhat.com> - 2:3.28.0-4
+- Ignore grayscale formats from IR cameras (#1923065)
+
 * Wed Nov 25 2020 David King <dking@redhat.com> - 2:3.28.0-3
 - Fix keyboard accelerator patch (#1625735)
 
